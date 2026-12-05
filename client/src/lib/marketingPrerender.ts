@@ -134,3 +134,15 @@ export const injectMarketingHead = (html: string, headMarkup: string): string =>
   const sanitized = managedTagPatterns.reduce((current, pattern) => current.replace(pattern, ""), html);
   return sanitized.replace("</head>", `${headMarkup}\n</head>`);
 };
+
+/** Visible first-response content, retained until React mounts. */
+export function injectMarketingBody(html: string, page: MarketingRenderPage): string {
+  const content = getGeoPageContent(page.pageKey, page.locale?.locale);
+  const links = ["/about", "/how-it-works", "/pricing", "/faq"].map(slug => {
+    const key = pageKeyBySlug[slug];
+    const href = page.locale ? getLocalizedMarketingPath(page.locale.prefix, slug) : slug;
+    return `<li><a href="${escapeHtml(href)}">${escapeHtml(geoPages[key].title)}</a></li>`;
+  }).join("");
+  const body = `<main id="main-content" class="max-w-4xl mx-auto px-5 py-12"><h1 class="text-3xl font-bold">${escapeHtml(content.title)}</h1><p class="mt-4 text-lg">${escapeHtml(content.summary)}</p><p class="mt-6"><a href="/register">Create an account</a> · <a href="/login">Sign in</a></p><nav aria-label="Explore Builder.Contractors"><ul>${links}</ul></nav></main>`;
+  return html.replace(/<div id="root">\s*<\/div>/, () => `<div id="root">${body}</div>`);
+}

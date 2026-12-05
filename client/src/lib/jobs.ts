@@ -181,3 +181,15 @@ export function jobPermissions(user: User | null): {
     isApproved: approved,
   };
 }
+
+/** Search only descriptions of jobs already returned to the current user. */
+export function prioritiseVisibleJobs(jobs: Job[], query: string, readyFirst: boolean): Job[] {
+  const terms = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  const matches = jobs.filter(job => {
+    const text = [job.title, job.trade, job.region, job.description].filter(Boolean).join(" ").toLowerCase();
+    return terms.every(term => text.includes(term));
+  });
+  if (!readyFirst) return matches;
+  const priority = (job: Job) => job.status === "open" && !job.assigneeId && deriveJobReadiness(job).isReady ? 1 : 0;
+  return matches.sort((a,b) => priority(b)-priority(a));
+}

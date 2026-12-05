@@ -47,9 +47,9 @@ export const geoPages: Record<
 > = {
   home: {
     slug: "/",
-    title: "Builder.Contractors - Exchange Leads, Grow Together",
+    title: "Builder & Contractor Job Board | Construction Referrals",
     summary:
-      "Join the global network of builders and contractors sharing projects, exchanging work opportunities, and supporting each other's growth.",
+      "Find and share construction opportunities by trade and region. Coordinate job allocations and project progress through Builder.Contractors.",
     keywords: [
       "builder network",
       "contractor leads",

@@ -73,44 +73,44 @@ export default function Home() {
   ];
   const quickStats = [
     {
-      label: 'Active builder network',
-      value: '12k+',
-      detail: 'Verified teams across 40+ regions',
+      label: 'Job allocation',
+      value: 'Trade & region',
+      detail: 'Find work by your trade and service area',
       icon: Users,
     },
     {
-      label: 'Average handoff time',
-      value: '<24h',
-      detail: 'Faster response for shared leads',
+      label: 'Project coordination',
+      value: 'Job board',
+      detail: 'Manage claims, assignments and progress',
       icon: Clock,
     },
     {
-      label: 'Referral success rate',
-      value: '92%',
-      detail: 'Projects matched with trusted partners',
+      label: 'Professional workflow',
+      value: 'Approval-based',
+      detail: 'Builder approval before posting and claiming jobs',
       icon: Star,
     },
   ];
-  const testimonials = [
+  const builderScenarios = [
     {
       quote:
-        'We hand off out-of-area projects in minutes and keep clients happy without losing trust.',
-      name: 'Luca Marino',
-      role: 'Residential Builder, Sydney',
+        'Refer a project outside your service area rather than leaving a quote request unanswered.',
+      name: 'Overflow work',
+      role: 'Example: residential builder',
       icon: MapPin,
     },
     {
       quote:
-        'The verification flow gives us confidence every time we share a lead with new partners.',
-      name: 'Harper Jones',
-      role: 'Commercial Director, Melbourne',
+        'Review a prospective trade partner’s details before discussing the job.',
+      name: 'Partner coordination',
+      role: 'Example: commercial contractor',
       icon: Shield,
     },
     {
       quote:
-        'We reduced admin back-and-forth by consolidating referrals and updates in one place.',
-      name: 'Priya Patel',
-      role: 'Operations Lead, Brisbane',
+        'Keep work allocation and progress updates together instead of scattering them across messages.',
+      name: 'Multi-trade delivery',
+      role: 'Example: operations lead',
       icon: Zap,
     },
   ];
@@ -147,7 +147,7 @@ export default function Home() {
     {
       question: 'How quickly can my team get started?',
       answer:
-        'Most teams can publish a profile, define service regions, and begin referrals in less than a day using the guided onboarding flow. You can start small, validate partner quality, then scale access controls as usage increases. See onboarding context on About, setup pathways on Pricing, and rollout answers in FAQ.',
+        'Create your profile and define your service regions. Referral access depends on approval. You can start small, validate partner quality, then scale access controls as usage increases. See onboarding context on About, setup pathways on Pricing, and rollout answers in FAQ.',
     },
   ];
   const answerEngineFaqStructuredData = answerEngineFaqs.map((faq) => ({
@@ -247,7 +247,7 @@ export default function Home() {
             <div className="text-center">
               <div className="inline-flex items-center px-4 py-2 bg-blue-50 rounded-full mb-6 shadow-sm">
                 <Globe className="h-4 w-4 text-blue-600 mr-2" />
-                <span className="text-sm font-medium text-blue-700">Connecting Builders Worldwide</span>
+                <span className="text-sm font-medium text-blue-700">Trade coordination and construction referrals</span>
               </div>
               <h1
                 className="text-5xl sm:text-6xl lg:text-7xl font-bold text-slate-900 mb-6 leading-tight whitespace-pre-line"
@@ -269,7 +269,7 @@ export default function Home() {
                   data-testid="button-hero-signup"
                 >
                   <Link href="/register">
-                    Start Exchanging Projects
+                    Create your builder account
                     <ArrowRight className="ml-2 h-5 w-5" />
                   </Link>
                 </Button>
@@ -324,7 +324,7 @@ export default function Home() {
               <div>
                 <div className="inline-flex items-center gap-2 rounded-full bg-white px-3 py-1 text-sm font-medium text-slate-700 shadow-sm">
                   <Star className="h-4 w-4 text-amber-500" />
-                  Trusted by builders in every state
+                  Practical workflows for building teams
                 </div>
                 <h2 className="mt-4 text-3xl font-bold text-slate-900">
                   Reliable referrals, with the confidence of a verified community
@@ -335,7 +335,7 @@ export default function Home() {
                 <div className="mt-6 flex flex-wrap gap-4 text-sm text-slate-600">
                   <div className="flex items-center gap-2 rounded-full bg-white px-4 py-2 shadow-sm">
                     <CheckCircle2 className="h-4 w-4 text-emerald-600" />
-                    Background-checked teams
+                    Approval-based access
                   </div>
                   <div className="flex items-center gap-2 rounded-full bg-white px-4 py-2 shadow-sm">
                     <CheckCircle2 className="h-4 w-4 text-emerald-600" />
@@ -348,7 +348,7 @@ export default function Home() {
                 </div>
               </div>
               <div className="grid grid-cols-1 gap-4">
-                {testimonials.map((testimonial) => {
+                {builderScenarios.map((testimonial) => {
                   const Icon = testimonial.icon;
                   return (
                     <Card key={testimonial.name} className="border border-slate-200 shadow-sm">

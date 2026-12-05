@@ -7,6 +7,7 @@ import {
   buildMarketingHeadMarkup,
   getMarketingRenderPages,
   injectMarketingHead,
+  injectMarketingBody,
   type MarketingRenderPage,
 } from "../client/src/lib/marketingPrerender";
 
@@ -56,7 +57,7 @@ export const assertSitemapRoutesHaveStaticHtml = (
 
 const writePage = async (template: string, page: MarketingRenderPage) => {
   const headMarkup = buildMarketingHeadMarkup(page, baseUrl);
-  const outputHtml = injectMarketingHead(template, headMarkup);
+  const outputHtml = injectMarketingBody(injectMarketingHead(template, headMarkup), page);
   const targetDir = pageOutputDir(page.canonicalPath);
   await fs.mkdir(targetDir, { recursive: true });
   await fs.writeFile(path.join(targetDir, "index.html"), outputHtml, "utf-8");
@@ -78,6 +79,7 @@ const validateArtifacts = async () => {
     `<link rel="canonical" href="${baseUrl}/"`,
     `"@type":"Organization"`,
     `"@type":"Service"`,
+    `<main id="main-content"`,
   ]);
 
   await validateRenderedArtifact("/au/about", [
