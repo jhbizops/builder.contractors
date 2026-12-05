@@ -5,6 +5,7 @@ import { ProtectedRoute } from "@/components/ProtectedRoute";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { toast } from "@/hooks/use-toast";
 import { JobCard } from "@/components/jobs/JobCard";
@@ -20,7 +21,7 @@ import {
   setJobStatus,
   type CreateJobPayload,
 } from "@/api/jobs";
-import { deriveJobFacets, deriveJobInsights, jobPermissions } from "@/lib/jobs";
+import { deriveJobFacets, deriveJobInsights, jobPermissions, prioritiseVisibleJobs } from "@/lib/jobs";
 import type { Job } from "@shared/schema";
 
 const statusOptions = [
@@ -36,6 +37,8 @@ export default function JobBoard() {
   const { userData } = useAuth();
   const queryClient = useQueryClient();
   const [filters, setFilters] = useState({ status: "open", region: "all", trade: "all", scope: "all" });
+  const [jobSearch, setJobSearch] = useState("");
+  const [readyFirst, setReadyFirst] = useState(true);
   const [isJobDialogOpen, setIsJobDialogOpen] = useState(false);
   const permissions = jobPermissions(userData ?? null);
 
@@ -59,11 +62,12 @@ export default function JobBoard() {
     [filters, scopeFilters],
   );
 
-  const { data: jobs = [], isPending } = useQuery({
+  const { data: jobs = [], isPending, isError, refetch } = useQuery({
     queryKey: jobsQueryKey(apiFilters),
     queryFn: () => fetchJobs(apiFilters),
   });
 
+  const visibleJobs = useMemo(() => prioritiseVisibleJobs(jobs, jobSearch, readyFirst), [jobs, jobSearch, readyFirst]);
   const facets = useMemo(() => deriveJobFacets(jobs), [jobs]);
   const insights = useMemo(() => deriveJobInsights(jobs), [jobs]);
   const hasActiveFilters = Object.values(filters).some((value) => value !== "all");
@@ -323,13 +327,20 @@ export default function JobBoard() {
             </CardContent>
           </Card>
 
+          <div className="flex flex-col sm:flex-row gap-3 sm:items-center">
+            <Input aria-label="Search jobs" placeholder="Search by trade, region or scope" value={jobSearch} onChange={event => setJobSearch(event.target.value)} />
+            <Button variant={readyFirst ? "default" : "outline"} aria-pressed={readyFirst} onClick={() => setReadyFirst(value => !value)}>Ready jobs first</Button>
+          </div>
+          {!isPending && !isError && <p role="status" className="text-sm text-slate-600">{visibleJobs.length} of {jobs.length} jobs shown</p>}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {isPending ? (
               <p className="text-sm text-slate-500">Loading jobs...</p>
-            ) : jobs.length === 0 ? (
+            ) : isError ? (
+              <div role="alert"><p>Jobs could not be loaded.</p><Button variant="outline" onClick={() => void refetch()}>Retry</Button></div>
+            ) : visibleJobs.length === 0 ? (
               <p className="text-sm text-slate-500">No jobs match your filters.</p>
             ) : (
-              jobs.map((job) => (
+              visibleJobs.map((job) => (
                 <JobCard
                   key={job.id}
                   job={job}
